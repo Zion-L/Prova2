@@ -33,9 +33,9 @@ A API ficará disponível em `http://127.0.0.1:5000`. Mantenha o terminal aberto
 
 ## Autenticação
 
-Cadastre com `POST /cadastro`, enviando JSON com `nome`, `email` e `senha`. As senhas são armazenadas com hash. Em seguida, faça `POST /login` com `email` e `senha` para receber o token, válido por uma hora.
+Cadastre com `POST /cadastro`, enviando JSON com `nome`, `email` e `senha`. O campo opcional `administrador` aceita `true` ou `false` e, quando omitido, vale `false`. As senhas são armazenadas com hash. Em seguida, faça `POST /login` com `email` e `senha` para receber o token, válido por uma hora.
 
-Nas rotas protegidas, envie o cabeçalho `Authorization: Bearer <token>`. Cadastros criam usuários comuns; somente um administrador pode cadastrar livros. Para preparar um administrador para testes, altere o campo `perfil` desse usuário na tabela `usuarios` do SQLite para `administrador`.
+Nas rotas protegidas, envie o cabeçalho `Authorization: Bearer <token>`. Somente um administrador pode cadastrar livros. O campo `administrador` está disponível para facilitar os testes da atividade; em um sistema real, não se deve permitir que qualquer pessoa se cadastre como administradora.
 
 ## Exemplos de JSON
 
@@ -43,6 +43,12 @@ Cadastro de usuário (`POST /cadastro`):
 
 ```json
 {"nome": "Ana Silva", "email": "ana@example.com", "senha": "senha123"}
+```
+
+Cadastro de administrador para testar `POST /livros`:
+
+```json
+{"nome": "Admin", "email": "admin@example.com", "senha": "senha123", "administrador": true}
 ```
 
 Autor:
